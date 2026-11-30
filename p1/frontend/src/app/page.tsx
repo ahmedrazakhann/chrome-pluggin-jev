@@ -4,7 +4,6 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { ChevronLeft, ChevronRight, Send } from 'lucide-react';
 import { CargoChannel, DeclarationValues, Invoice, Party } from '@app-types/declaration';
-import PortalHeader from '@components/declaration/portalHeader';
 import Stepper from '@components/declaration/stepper';
 import GeneralInformationStep from '@components/declaration/generalInformationStep';
 import ShippingDetailsStep from '@components/declaration/shippingDetailsStep';
@@ -144,72 +143,59 @@ const Page = () => {
   };
 
   return (
-    <div className="min-h-screen bg-portal-page">
-      <PortalHeader />
-      <div className="mx-auto max-w-[1400px] px-3 py-4 md:px-6 md:py-6">
-        <div className="mb-3 text-[11px] leading-snug text-gray-800 md:text-[12px]">
-          <p className="font-bold">Important Update:</p>
-          <p>
-            Declarations submitted through this sandbox are for testing only. Values are validated like the live service, but nothing is
-            sent to a customs authority and no payment is taken.
-          </p>
-        </div>
+    <main className="bg-white px-3 py-4 md:px-6 md:py-6">
+      {declarationNumber ? (
+        <SubmissionResult declarationNumber={declarationNumber} values={formik.values} invoices={invoices} onStartNew={startNew} />
+      ) : (
+        <>
+          <h1 className="mb-5 text-lg text-portal-red md:text-2xl">New{declarationLabel ? ` - ${declarationLabel}` : ''}</h1>
+          <Stepper steps={STEPS} current={step} furthest={furthest} onStepClick={goTo} />
 
-        <main className="rounded-sm bg-white px-3 py-4 shadow-sm ring-1 ring-black/5 md:px-6 md:py-6">
-          {declarationNumber ? (
-            <SubmissionResult declarationNumber={declarationNumber} values={formik.values} invoices={invoices} onStartNew={startNew} />
-          ) : (
-            <>
-              <h1 className="mb-5 text-lg text-portal-red md:text-2xl">New{declarationLabel ? ` - ${declarationLabel}` : ''}</h1>
-              <Stepper steps={STEPS} current={step} furthest={furthest} onStepClick={goTo} />
+          <div key={step} className="animate-fadeIn">
+            {step === 0 ? (
+              <GeneralInformationStep
+                formik={formik}
+                extraExporters={extraExporters}
+                extraImporters={extraImporters}
+                onAddExporter={party => setExtraExporters([...extraExporters, party])}
+                onAddImporter={party => setExtraImporters([...extraImporters, party])}
+              />
+            ) : null}
+            {step === 1 ? <ShippingDetailsStep formik={formik} importer={importer} /> : null}
+            {step === 2 ? (
+              <InvoiceDetailsStep
+                invoices={invoices}
+                onChange={updated => {
+                  setInvoices(updated);
+                  setInvoiceError(undefined);
+                }}
+                extraSellers={extraExporters}
+                exporterCode={formik.values.exporterCode}
+                error={invoiceError}
+              />
+            ) : null}
+            {step === 3 ? <PaymentDetailsStep formik={formik} invoices={invoices} importer={importer} /> : null}
+          </div>
 
-              <div key={step} className="animate-fadeIn">
-                {step === 0 ? (
-                  <GeneralInformationStep
-                    formik={formik}
-                    extraExporters={extraExporters}
-                    extraImporters={extraImporters}
-                    onAddExporter={party => setExtraExporters([...extraExporters, party])}
-                    onAddImporter={party => setExtraImporters([...extraImporters, party])}
-                  />
-                ) : null}
-                {step === 1 ? <ShippingDetailsStep formik={formik} importer={importer} /> : null}
-                {step === 2 ? (
-                  <InvoiceDetailsStep
-                    invoices={invoices}
-                    onChange={updated => {
-                      setInvoices(updated);
-                      setInvoiceError(undefined);
-                    }}
-                    extraSellers={extraExporters}
-                    exporterCode={formik.values.exporterCode}
-                    error={invoiceError}
-                  />
-                ) : null}
-                {step === 3 ? <PaymentDetailsStep formik={formik} invoices={invoices} importer={importer} /> : null}
-              </div>
-
-              <div className="mt-5 flex justify-center gap-2">
-                {step > 0 ? (
-                  <PortalButton onClick={() => goTo(step - 1)} startIcon={<ChevronLeft size={14} />} className="min-w-28">
-                    Previous
-                  </PortalButton>
-                ) : null}
-                {step < STEPS.length - 1 ? (
-                  <PortalButton onClick={next} endIcon={<ChevronRight size={14} />} className="min-w-28">
-                    Next
-                  </PortalButton>
-                ) : (
-                  <PortalButton variant="orange" onClick={submit} startIcon={<Send size={14} />} className="min-w-28">
-                    Submit
-                  </PortalButton>
-                )}
-              </div>
-            </>
-          )}
-        </main>
-      </div>
-    </div>
+          <div className="mt-5 flex justify-center gap-2">
+            {step > 0 ? (
+              <PortalButton onClick={() => goTo(step - 1)} startIcon={<ChevronLeft size={14} />} className="min-w-28">
+                Previous
+              </PortalButton>
+            ) : null}
+            {step < STEPS.length - 1 ? (
+              <PortalButton onClick={next} endIcon={<ChevronRight size={14} />} className="min-w-28">
+                Next
+              </PortalButton>
+            ) : (
+              <PortalButton variant="orange" onClick={submit} startIcon={<Send size={14} />} className="min-w-28">
+                Submit
+              </PortalButton>
+            )}
+          </div>
+        </>
+      )}
+    </main>
   );
 };
 
