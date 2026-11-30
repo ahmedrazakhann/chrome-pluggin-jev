@@ -1,4 +1,5 @@
 'use client';
+import { getIn } from 'formik';
 import { FormInputProps } from '@app-types/ui';
 import FieldRow from '@components/ui/fieldRow';
 import { INPUT_CLASS, INPUT_ERROR_CLASS } from '@constants/styles';
@@ -30,7 +31,7 @@ const FormInput: React.FC<FormInputProps> = ({
           type={type}
           inputMode={type === 'number' ? 'decimal' : undefined}
           step={type === 'number' ? 'any' : undefined}
-          value={formik.values[name] ?? ''}
+          value={getIn(formik.values, name) ?? ''}
           onChange={event => formik.setFieldValue(name, uppercase ? event.target.value.toUpperCase() : event.target.value)}
           onBlur={formik.handleBlur}
           placeholder={placeholder}

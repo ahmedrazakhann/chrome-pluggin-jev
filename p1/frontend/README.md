@@ -1,6 +1,6 @@
 # Customs Declaration Sandbox — Frontend
 
-Public, four-step customs declaration form (General Information, Shipping Details, Invoice Details, Payment Details) with search popups, invoice line items, a `.txt` invoice upload and full validation. No sign-in and no backend: nothing is sent anywhere.
+Public, five-section shipping-documents form (Delivery Order, Bill of Lading, Commercial Invoice, Packing List, Certificate of Origin) with repeating rows and full validation. No sign-in and no backend: nothing is sent anywhere.
 
 ## Setup
 
@@ -11,7 +11,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-All listings (parties, carriers, ports, HS codes, currencies, fees) are in `src/constants/declarationData.ts`.
+All fields are specified in `src/constants/documentsData.ts`.
 
 ## Scripts
 

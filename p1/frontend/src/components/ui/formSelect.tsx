@@ -1,4 +1,5 @@
 'use client';
+import { getIn } from 'formik';
 import { FormSelectProps } from '@app-types/ui';
 import FieldRow from '@components/ui/fieldRow';
 import { INPUT_CLASS, INPUT_ERROR_CLASS } from '@constants/styles';
@@ -23,7 +24,7 @@ const FormSelect: React.FC<FormSelectProps> = ({
       <select
         id={name}
         name={name}
-        value={formik.values[name] ?? ''}
+        value={getIn(formik.values, name) ?? ''}
         onChange={event => {
           formik.setFieldValue(name, event.target.value);
           onValueChange?.(event.target.value);

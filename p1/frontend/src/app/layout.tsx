@@ -9,7 +9,10 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => (
     <head>
       <title>{config.appName}</title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <meta name="description" content="Sandbox customs declaration form: parties, shipping, invoices and payment." />
+      <meta
+        name="description"
+        content="Sandbox shipping-documents form: delivery order, bill of lading, invoice, packing list and certificate of origin."
+      />
       <meta name="theme-color" content="#0e1b3d" />
     </head>
     <body>
