@@ -1,102 +1,14 @@
 [
   {
     "id": 1,
-    "name": "Dubai Trade Detail Form",
-    "description": "Identification Details for Dubai Trade Registration.",
-    "website": "https://example.com/customs-declaration",
-    "json": {
-      "Step 1 - General Information": {
-        "Regime Type": "Import",
-        "Declaration Type": "Import to Local from ROW",
-        "Cargo Channel": "Air",
-        "Client's Dec. Ref. No.": "TEST-2001",
-        "Exporter": "Kerala Spices Export House",
-        "Importer": "Al Noor General Trading",
-        "Notify Party": "Swift Clearing & Forwarding",
-        "Cargo Handler": "Dubai Airport Cargo Terminal Operator",
-        "Agent": "Emirates SkyCargo Agency",
-        "Trade Type": "Non E-Commerce",
-        "Required documents": {
-          "Invoice": "Attached - Original",
-          "AWB / BOL": "Attached - Original",
-          "Packing List": "Attached - Copy",
-          "Cert. of Origin": "To Follow"
-        }
-      },
-      "Step 2 - Shipping Details": {
-        "Carrier Registration No.": "EK0523",
-        "Scheduled Date": "20-12-2026",
-        "MAWB / BOL": "17612345678",
-        "HAWB": "HAWB-7781",
-        "Original Load Port": "Kochi, India",
-        "Port of Load": "Kochi, India",
-        "Port of Discharge": "Dubai International",
-        "Net Weight": 450,
-        "Net weight unit": "Kilogram (KG)",
-        "Gross Weight": 480,
-        "Gross weight unit": "Kilogram (KG)",
-        "Volume": 2.4,
-        "Volume unit": "Cubic Metre (CBM)",
-        "Cargo Type": "Perishable"
-      },
-      "Step 3 - Invoice Details": {
-        "Invoice": {
-          "Invoice No.": "INV-2026-0512",
-          "Invoice Date": "15-11-2026",
-          "Seller": "Kerala Spices Export House",
-          "No. of Pages": 2,
-          "Terms of Delivery": "CIF - Cost, Insurance and Freight",
-          "Invoice Type": "Commercial Invoice",
-          "Insurance Cost": 40,
-          "Insurance currency": "USD",
-          "Freight Cost": 260,
-          "Freight currency": "USD",
-          "Currency": "USD - US Dollar",
-          "Value": 2000,
-          "Payment Term": "Letter of Credit"
-        },
-        "Line Item": {
-          "HS Code": "Cardamoms",
-          "Goods Description": "Cardamoms, neither crushed nor ground",
-          "Country of Origin": "India",
-          "Quantity": 18,
-          "Unit": "Carton (CTN)",
-          "Value (USD)": 2000,
-          "Net Weight (KG)": 450,
-          "Gross Weight (KG)": 480
-        }
-      },
-      "Step 4 - Payment Details": {
-        "Payment mode for customs duty": "CDR Account",
-        "Payment reference for customs duty": "CDR-1002345 (Balance AED 25,000.00)",
-        "Payment mode for other charges": "CDR Account",
-        "Payment reference for other charges": "CDR-1002345 (Balance AED 25,000.00)",
-        "Undertaking accepted": true
-      }
-    }
+    "name": "Transit (FZ Transit Out) - 303",
+    "url_pattern": "trade.dubaitrade.ae/declaration/import/*",
+    "payload_schema": "{\n  \"General Information\": {\n    \"Declaration Header\": {\n      \"Regime Type\": \"Transit\",\n      \"Declaration Type\": \"FZ Transit Out\",\n      \"Cargo Channel (Outbound)\": \"Sea\",\n      \"Client's Dec. Ref. No.\": \"TWENTYTEST04\"\n    },\n    \"Person/Parties\": {\n      \"Exporter's Code\": \"AE-1200520\",\n      \"Cargo Handler's Code\": \"PR-00455\",\n      \"Agent's Code\": \"AE-1062246\",\n      \"Exporting CW/FZ\": \"1\"\n    },\n    \"Availability of Required Documents\": {\n      \"Invoice\": \"Available in Electronic\"\n    }\n  },\n  \"Shipping Details\": {\n    \"General Shipping Details\": {\n      \"Outbound - Shipping Details\": {\n        \"Carrier Registration No\": \"\",\n        \"Scheduled Date\": \"\",\n        \"MAWB / BOL\": \"\",\n        \"HAWB\": \"\"\n      },\n      \"Port Details\": {\n        \"Original Load Port\": \"AEJEA\",\n        \"Port of Load\": \"AEJEA\",\n        \"Port of Discharge\": \"INNSA\",\n        \"Destination Country\": \"INDIA\",\n        \"Custom's Exit Point\": \"JEBEL ALI\"\n      },\n      \"Cargo Weight/Volume/Type\": {\n        \"Gross Weight\": \"500\",\n        \"Gross Weight Unit\": \"Kilograms\",\n        \"Cargo Type\": \"FCL\"\n      }\n    },\n    \"Package Details\": [\n      {\n        \"No. of packages\": \"10\",\n        \"Package Type\": \"CARTONS\",\n        \"Shipping Marks\": \"TWENTY TEST NO MARKS\"\n      }\n    ],\n    \"Container Details\": [\n      {\n        \"Container No\": \"TWNU1234567\",\n        \"Seal No\": \"TWS0001\",\n        \"Container Size\": \"40\",\n        \"Container Type\": \"Dry\"\n      }\n    ]\n  },\n  \"Invoice Details\": [\n    {\n      \"Invoice No\": \"TWENTYINV004\",\n      \"Invoice Date\": \"07-12-2026\",\n      \"Buyer\": \"TWENTY TEST BUYER\",\n      \"No. of Pages\": \"1\",\n      \"Invoice Type\": \"Commercial Invoice\",\n      \"Terms of Delivery\": \"FOB\",\n      \"Value\": \"1000\",\n      \"Currency\": \"USD-US DOLLAR\",\n      \"Payment Term\": \"Bank transfer\",\n      \"Line Items\": [\n        {\n          \"HS Code\": \"48191010\",\n          \"Goods Description\": \"TWENTY TEST GIFT CARTONS\",\n          \"Condition\": \"New\",\n          \"Country of Origin\": \"CHINA\",\n          \"Statistical Quantity\": \"500\",\n          \"Weight\": \"500\",\n          \"Weight Unit\": \"Kilograms\",\n          \"Value of Goods\": \"1000\"\n        }\n      ]\n    }\n  ],\n  \"Payment Details\": {\n    \"Payment Mode\": \"Credit/Debit Account\",\n    \"Payment Reference\": \"\",\n    \"Accept Declaration\": \"Leave unticked. Operator only.\"\n  }\n}"
   },
   {
     "id": 2,
-    "name": "Professional Job Application - Candidate Details",
-    "description": "Personal and Professional Details for Job Applications.",
-    "website": "https://example.com/application",
-    "json": {
-      "Full Name": "Daniel Robert Wilson",
-      "Email Address": "daniel.wilson@example.com",
-      "Phone Number": "+1 555 234 6789",
-      "Date of Birth": "1995-06-15",
-      "Gender": "Male",
-      "Country": "United States",
-      "City": "New York",
-      "Street Address": "245 Park Avenue, Manhattan, NY 10017",
-      "Position Applying For": "Full-Stack Developer",
-      "Years of Experience": 5,
-      "Skills": ["JavaScript", "TypeScript", "React", "Node.js", "Python"],
-      "Preferred Work Mode": "Remote",
-      "Currency": "USD",
-      "Expected Monthly Salary": 6500,
-      "Languages Spoken": ["English", "Spanish"],
-      "Cover Letter": "I am an experienced Full-Stack Developer with five years of experience building scalable web applications using React, Node.js, TypeScript, and modern backend technologies. I enjoy solving complex engineering problems, developing reliable software, and collaborating with distributed teams. I believe my technical experience and problem-solving skills make me a strong candidate for this position."
-    }
+    "name": "Import (Import to Local from ROW) - 101",
+    "url_pattern": "trade.dubaitrade.ae/declaration/import/*",
+    "payload_schema": "{\n  \"General Information\": {\n    \"Declaration Header\": {\n      \"Regime Type\": \"Import\",\n      \"Declaration Type\": \"Import to Local from ROW\",\n      \"Cargo Channel (Inbound)\": \"Sea\",\n      \"Client's Dec. Ref. No.\": \"TWENTYTEST11\"\n    },\n    \"Person/Parties\": {\n      \"Exporter's Code\": \"THE PUREFOODS HORMEL COMPANY\",\n      \"Importer's Code\": \"AE-2039390\",\n      \"Cargo Handler's Code\": \"PR-00455\",\n      \"Agent's Code\": \"AE-1054555\"\n    },\n    \"Availability of Required Documents\": {\n      \"Invoice\": \"Available in Electronic\",\n      \"AWB / BOL\": \"Available in Electronic\",\n      \"Packing List\": \"Available in Electronic\",\n      \"Cert. of Origin\": \"Available in Electronic\"\n    }\n  },\n  \"Shipping Details\": {\n    \"General Shipping Details\": {\n      \"Inbound - Shipping Details\": {\n        \"Carrier Registration No\": \"526966\",\n        \"MAWB / BOL\": \"MNLA15003800\"\n      },\n      \"Port Details\": {\n        \"Original Load Port\": \"PHMNL\",\n        \"Port of Load\": \"PHMNL\",\n        \"Port of Discharge\": \"AEJEA\"\n      },\n      \"Cargo Weight/Volume/Type\": {\n        \"Net Weight\": \"16940\",\n        \"Net Weight Unit\": \"Kilograms\",\n        \"Gross Weight\": \"17595.23\",\n        \"Gross Weight Unit\": \"Kilograms\",\n        \"Cargo Type\": \"FCL\"\n      }\n    },\n    \"Package Details\": [\n      {\n        \"No. of packages\": \"1629\",\n        \"Package Type\": \"CARTONS\",\n        \"Shipping Marks\": \"NIL\"\n      }\n    ],\n    \"Container Details\": [\n      {\n        \"Container No\": \"HDMU5602888\",\n        \"Seal No\": \"25H1147285\",\n        \"Container Size\": \"40\",\n        \"Container Type\": \"High Cube Reefer\"\n      }\n    ]\n  },\n  \"Invoice Details\": [\n    {\n      \"Invoice No\": \"26R-127-THT\",\n      \"Invoice Date\": \"25-09-2026\",\n      \"Buyer\": \"THE HUB TRADING AND LOGISTICS SERVICES LLC SP\",\n      \"No. of Pages\": \"1\",\n      \"Invoice Type\": \"Commercial Invoice\",\n      \"Terms of Delivery\": \"FOB\",\n      \"Value\": \"69579.90\",\n      \"Currency\": \"USD-US DOLLAR\",\n      \"Payment Term\": \"T/T - Telex Transfer\",\n      \"Line Items\": [\n        {\n          \"HS Code\": \"SEARCH_1601_PICK_8_DIGIT\",\n          \"Goods Description\": \"PUREFOODS TJ CHICKEN FRANKS CLASSIC 500G X 16\",\n          \"Condition\": \"New\",\n          \"Country of Origin\": \"PHILIPPINES\",\n          \"Statistical Quantity\": \"3608\",\n          \"Weight\": \"3608\",\n          \"Weight Unit\": \"Kilograms\",\n          \"Value of Goods\": \"14995.75\"\n        },\n        {\n          \"HS Code\": \"SEARCH_1601_PICK_8_DIGIT\",\n          \"Goods Description\": \"PUREFOODS TJ CHICKEN FRANKS JUMBO 1KG X 12\",\n          \"Condition\": \"New\",\n          \"Country of Origin\": \"PHILIPPINES\",\n          \"Statistical Quantity\": \"3612\",\n          \"Weight\": \"3612\",\n          \"Weight Unit\": \"Kilograms\",\n          \"Value of Goods\": \"14583.45\"\n        },\n        {\n          \"HS Code\": \"SEARCH_1601_PICK_8_DIGIT\",\n          \"Goods Description\": \"PUREFOODS TJ CHICKEN FRANKS JUMBO 500G X 24\",\n          \"Condition\": \"New\",\n          \"Country of Origin\": \"PHILIPPINES\",\n          \"Statistical Quantity\": \"5700\",\n          \"Weight\": \"5700\",\n          \"Weight Unit\": \"Kilograms\",\n          \"Value of Goods\": \"23579.00\"\n        },\n        {\n          \"HS Code\": \"SEARCH_1601_PICK_8_DIGIT\",\n          \"Goods Description\": \"PUREFOODS TJ CHICKEN FRANKS WITH CHEESE 1KG X 12\",\n          \"Condition\": \"New\",\n          \"Country of Origin\": \"PHILIPPINES\",\n          \"Statistical Quantity\": \"2412\",\n          \"Weight\": \"2412\",\n          \"Weight Unit\": \"Kilograms\",\n          \"Value of Goods\": \"9738.45\"\n        },\n        {\n          \"HS Code\": \"SEARCH_1601_PICK_8_DIGIT\",\n          \"Goods Description\": \"PUREFOODS TJ CHICKEN FRANKS WITH CHEESE 500G X 16\",\n          \"Condition\": \"New\",\n          \"Country of Origin\": \"PHILIPPINES\",\n          \"Statistical Quantity\": \"1608\",\n          \"Weight\": \"1608\",\n          \"Weight Unit\": \"Kilograms\",\n          \"Value of Goods\": \"6683.25\"\n        }\n      ]\n    }\n  ],\n  \"Payment Details\": {\n    \"Payment Mode\": \"Credit/Debit Account\",\n    \"Payment Reference\": \"\",\n    \"Accept Declaration\": \"Leave unticked. Operator only.\"\n  }\n}"
   }
 ]

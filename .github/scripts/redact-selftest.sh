@@ -12,3 +12,5 @@ for secret in hunter2 abc123secret abcdefghijklmnopqrstuvwxyz abcdefghijklmnop12
   if grep -q "$secret" <<<"$out"; then echo "redactor leaked: $secret"; exit 1; fi
 done
 echo "redaction ok"
+
+

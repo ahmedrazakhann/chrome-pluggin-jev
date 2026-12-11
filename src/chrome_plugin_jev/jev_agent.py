@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import logging
 import os
 import time
@@ -29,6 +30,23 @@ MAX_NO_EFFECT_DROPS = 6
 # can still scroll down, the agent scrolls and asks again instead of stopping, up to this many
 # scrolls in a row (the count restarts whenever another action runs).
 MAX_FORCED_SCROLLS = 8
+
+
+_SELECT_PLACEHOLDER = re.compile(r"^[\s\[(-]*(please\s+)?(select|choose|pick)\b|^[\s.-]*$", re.I)
+
+
+def _is_filled(item: dict[str, Any]) -> bool:
+    """True for a text box or dropdown that already holds a value (and the "Open suggestions" click for one)."""
+
+    kind = item.get("kind")
+    if item.get("role") in {"slider", "checkbox", "radio"}:
+        return False
+    if kind == "select":
+        current = str(item.get("current_value", "")).strip()
+        return bool(current) and not _SELECT_PLACEHOLDER.match(current)
+    if kind == "fill" or str(item.get("label", "")).startswith("Open suggestions for "):
+        return bool(str(item.get("value", "")).strip())
+    return False
 
 
 @dataclass(frozen=True)
@@ -136,6 +154,13 @@ class JevBrowserAgent:
                             item for item in page["actions"]
                             if item.get("node") not in skipped_fields
                         ],
+                    }
+                # Empty fields come first: a field that already has a value is never offered again,
+                # so Jev can only move on to fields that still need one.
+                if any(_is_filled(item) for item in page["actions"]):
+                    page = {
+                        **page,
+                        "actions": [item for item in page["actions"] if not _is_filled(item)],
                     }
                 if refused:
                     page = {

@@ -433,7 +433,7 @@
             <input
               id="search"
               type="search"
-              placeholder="Search name, description or website"
+              placeholder="Search name or URL pattern"
               aria-label="Search records"
             />
           </div>
@@ -444,15 +444,14 @@
               <tr>
                 <th>Record ID</th>
                 <th>Record Form Name</th>
-                <th>Description</th>
-                <th>Record Website</th>
-                <th>Record JSON Data</th>
+                <th>URL Pattern</th>
+                <th>Payload Schema</th>
                 <th>Action</th>
               </tr>
             </thead>
             <tbody id="rows">
               <tr>
-                <td colspan="6" class="state">Loading records...</td>
+                <td colspan="5" class="state">Loading records...</td>
               </tr>
             </tbody>
           </table>
@@ -475,17 +474,15 @@
       function stateRow(text, cls = "") {
         rowsEl.textContent = "";
         const td = rowsEl.insertRow().insertCell();
-        td.colSpan = 6;
+        td.colSpan = 5;
         td.className = `state ${cls}`;
         td.textContent = text;
       }
+
       function render() {
         const q = searchEl.value.trim().toLowerCase();
         const list = records.filter((r) =>
-          [r.id, r.name, r.description, r.website]
-            .join(" ")
-            .toLowerCase()
-            .includes(q),
+          [r.id, r.name, r.url_pattern].join(" ").toLowerCase().includes(q),
         );
         countEl.textContent = `${list.length} of ${records.length} record(s)`;
         if (!list.length) return stateRow("No records match your search.");
@@ -500,15 +497,7 @@
           };
           cell("id", r.id);
           cell("name", r.name);
-          cell("desc", r.description);
-          const web = tr.insertCell();
-          web.className = "web";
-          const a = document.createElement("a");
-          a.href = r.website;
-          a.textContent = r.website;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          web.append(a);
+          cell("web", r.url_pattern);
           const jsonCell = tr.insertCell();
           jsonCell.className = "json";
           const editorHost = document.createElement("div");
@@ -520,14 +509,14 @@
           jsonCell.append(editorHost, tools);
 
           const editor = CodeMirror(editorHost, {
-            value: r.jsonText ?? JSON.stringify(r.json, null, 2),
+            value: r.payload_schema,
             mode: { name: "javascript", json: true },
             lineWrapping: true,
             viewportMargin: Infinity,
           });
           const check = () => {
-            r.jsonText = editor.getValue();
-            const { error } = parseJson(r.jsonText);
+            r.payload_schema = editor.getValue();
+            const { error } = parseJson(r.payload_schema);
             state.className = error ? "json-state bad" : "json-state";
             state.textContent = error ? `Invalid: ${error}` : "Valid JSON";
           };
@@ -564,15 +553,13 @@
       }
 
       // Fixed id: derived from the "key" in extension/manifest.json.
-      const EXTENSION_ID = "ifodkkbkmngjlkhiphcjmbceeolhpfeo";
+      const EXTENSION_ID = "oihflemchhkfhighglkeabmfgboecfic";
 
       // Sends the row's (edited) JSON straight to the extension, which saves it.
       function sendToExtension(record, btn, note) {
         if (btn.disabled) return;
         note.className = "row-note bad";
-        const { value, error } = parseJson(
-          record.jsonText ?? JSON.stringify(record.json),
-        );
+        const { error } = parseJson(record.payload_schema);
         if (error) {
           note.textContent = `Fix the JSON first: ${error}`;
           return;
@@ -588,7 +575,12 @@
           EXTENSION_ID,
           {
             type: "PUSH_DETAILS",
-            row: { ...record, jsonText: undefined, json: value },
+            row: {
+              id: record.id,
+              name: record.name,
+              urlPattern: record.url_pattern,
+              payloadSchema: record.payload_schema,
+            },
           },
           (reply) => {
             const failure =
